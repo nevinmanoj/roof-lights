@@ -2,8 +2,9 @@
 
 // =====================================================
 //  Alexa / Hue-emulation bridge (fauxmoESP).
-//  Registers every light plus the floor lamp and routes
-//  incoming state changes to the owning module.
+//  Registers every light and the AC display button, and
+//  routes incoming state changes to the owning module. The AC and fan themselves are on
+//  Sinric Pro (sinric.*).
 // =====================================================
 void voiceBegin();
 

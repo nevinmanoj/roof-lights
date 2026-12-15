@@ -4,7 +4,8 @@
 
 // =====================================================
 //  Add / remove lights here only.
-//  Each light needs: name, warm pin, cool pin, switch pin.
+//  Each light needs: name, warm pin, cool pin, switch pin,
+//  power relay (RLY number on the expander, 0 = none).
 //  The trailing two fields are the boot defaults for
 //  state and ct, both overwritten by saved settings.
 //
@@ -23,10 +24,10 @@
 //  float unless you add a pull-up to match.
 // =====================================================
 Light lights[] = {
-    {"Wipro 1", 13, 22, 35, false, LIGHT_DEFAULT_CT},
-    {"Wipro 2", 27, 26, 35, false, LIGHT_DEFAULT_CT},
-    {"Wipro 3", 25, 33, 34, false, LIGHT_DEFAULT_CT},
-    {"Wipro 4", 32, 23, 34, false, LIGHT_DEFAULT_CT},
+    {"Wipro 1", 13, 22, 35, 1, false, LIGHT_DEFAULT_CT},
+    {"Wipro 2", 27, 26, 35, 2, false, LIGHT_DEFAULT_CT},
+    {"Wipro 3", 25, 33, 34, 3, false, LIGHT_DEFAULT_CT},
+    {"Wipro 4", 32, 23, 34, 4, false, LIGHT_DEFAULT_CT},
 };
 
 extern const int NUM_LIGHTS = sizeof(lights) / sizeof(lights[0]);

@@ -4,8 +4,9 @@
 
 // =====================================================
 //  A single CCT light: two channels (warm / cool) driven
-//  as on/off, plus a latching wall switch.
-//  The table of actual lights is in src/config.cpp.
+//  as on/off, a latching wall switch, and a power relay
+//  on the I/O expander that is ON whenever either channel
+//  is ON. The table of actual lights is in src/config.cpp.
 // =====================================================
 struct Light
 {
@@ -13,6 +14,7 @@ struct Light
     int pinWarm;
     int pinCool;
     int pinSwitch;
+    int relay; // 1..RELAY_COUNT, or 0 for none
     bool state;
     int ct;
 

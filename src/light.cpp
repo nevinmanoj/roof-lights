@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "config.h"
+#include "relays.h"
 #include "storage.h"
 
 namespace
@@ -55,30 +56,33 @@ void applyLightSettings(int idx)
 {
     Light &l = lights[idx];
 
-    if (!l.state)
+    bool warm = false;
+    bool cool = false;
+
+    if (l.state)
     {
-        digitalWrite(l.pinWarm, LOW);
-        digitalWrite(l.pinCool, LOW);
-        return;
+        Serial.printf("[%s] Applying CT: %d\n", l.name, l.ct);
+
+        switch (classifyMode(l.ct))
+        {
+        case MODE_COOL:
+            cool = true;
+            break;
+        case MODE_NEUTRAL:
+            warm = true;
+            cool = true;
+            break;
+        case MODE_WARM:
+            warm = true;
+            break;
+        }
     }
 
-    Serial.printf("[%s] Applying CT: %d\n", l.name, l.ct);
+    digitalWrite(l.pinWarm, warm ? HIGH : LOW);
+    digitalWrite(l.pinCool, cool ? HIGH : LOW);
 
-    switch (classifyMode(l.ct))
-    {
-    case MODE_COOL:
-        digitalWrite(l.pinWarm, LOW);
-        digitalWrite(l.pinCool, HIGH);
-        break;
-    case MODE_NEUTRAL:
-        digitalWrite(l.pinWarm, HIGH);
-        digitalWrite(l.pinCool, HIGH);
-        break;
-    case MODE_WARM:
-        digitalWrite(l.pinWarm, HIGH);
-        digitalWrite(l.pinCool, LOW);
-        break;
-    }
+    // Power relay: ON while either channel is ON.
+    relaySet(l.relay, warm || cool);
 }
 
 void saveLightSettings(int idx)

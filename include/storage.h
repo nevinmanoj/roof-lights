@@ -7,6 +7,3 @@
 // =====================================================
 void storageSaveLight(int idx, bool state, int ct);
 void storageLoadLight(int idx, bool &state, int &ct);
-
-void storageSaveFloorLamp(bool state);
-bool storageLoadFloorLamp();
